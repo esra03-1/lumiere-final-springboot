@@ -1,113 +1,113 @@
-# Final projesini çalıştırma ve sunma
+# Lumière | Güzellik Salonu ve Randevu Yönetimi
 
-## Bu bilgisayarda
+Lumière, bir güzellik salonunda randevunun alınmasından ödeme kaydına kadar tüm süreci takip eden bir Spring Boot uygulamasıdır. Müşteri hizmet ve uzman seçerek randevu alır, çalışan kendi takvimini ve işlem notlarını yönetir, yönetici ise randevuları onaylar ve ödemeleri takip eder.
 
-GitHub deposunu klonladıktan veya ZIP dosyasını çıkardıktan sonra IntelliJ IDEA'da projenin kökündeki **build.gradle** dosyasını açın. Gradle JVM olarak **JDK 21** seçin. SQL Server bağlantısı hazır olduğunda Gradle panelinden **bootRun** görevini çalıştırın. Terminalde proje klasöründen `.\gradlew.bat bootRun` komutunu da kullanabilirsiniz.
+## H2 ile hızlı başlangıç
 
-JAR ile çalıştırmak için önce proje kökünde `.\gradlew.bat bootJar prepareSqlServerAuth` komutunu çalıştırın. Ardından Node.js kuruluysa **FINAL-BASLAT.cmd** dosyasını açın veya `npm run start:final` çalıştırın. Adres **http://127.0.0.1:4173**. Durdurmak için sunucu terminalinde Ctrl+C kullanın.
+Projeyi kendi bilgisayarınızda denemek için **JDK 21** yeterlidir. Yerleşik H2 veritabanı ilk açılışta örnek kayıtlarla hazırlanır. İlk derlemede Gradle ve bağımlılıkları indirmek için internet erişimi gerekir.
 
-Finalin varsayılan veritabanı Windows kimlik doğrulamasıyla **SQL Server / LumiereSalon**'dur. SQL Server hizmeti açık olmalıdır. Hazır JAR `build/libs/` altında bulunur. Windows başlatıcısı Node ile JAR'ı açar ve JDBC DLL'ini `build/native/` altında bulur. Gradle ile başlatmak için JDK 21 yeterlidir.
+1. Depoyu klonlayın veya ZIP olarak indirip çıkarın. `build.gradle` dosyasının bulunduğu klasörde bir terminal açın.
+2. Windows PowerShell'de aşağıdaki komutu çalıştırın. macOS ve Linux'ta `.\gradlew.bat` yerine `./gradlew` kullanın.
 
-İlk hesaplar:
+   ```powershell
+   .\gradlew.bat bootRun '--args=--spring.profiles.active=demo'
+   ```
 
-| Rol | E-posta | İlk şifre |
+3. Tarayıcıda [Lumière ana sayfasını](http://127.0.0.1:4173) açın. **Giriş Yap** üzerinden aşağıdaki hesaplardan birini kullanın.
+
+Uygulamayı durdurmak için terminalde `Ctrl+C` tuşlarına basın. Aynı klasörden tekrar başlattığınızda kayıtlarınız `data/lumiere.mv.db` dosyasından yüklenir.
+
+## Demo hesapları
+
+| Rol | E-posta | Bu hesapla deneyebilecekleriniz |
 | --- | --- | --- |
-| Müşteri | elif@example.com | Salon2026! |
-| Çalışan | ece@example.com | Salon2026! |
-| Yönetici | defne@example.com | Salon2026! |
+| Müşteri | `elif@example.com` | Randevu alma, saat değiştirme, favorilere ekleme ve tamamlanan işlemi değerlendirme |
+| Çalışan | `ece@example.com` | Atanan randevuları takvimde görme, işlem notu ve kullanılan ürünleri kaydetme |
+| Yönetici | `defne@example.com` | Randevu onaylama, çalışan atama, ödeme ve stok takibi, raporları görüntüleme |
 
-Başlangıç verilerinde diğer müşteri ve çalışan hesapları da bulunur. Yeni müşteri `/register` ile kaydolur. Yeni çalışan için yönetici önce Çalışan Yönetimi'nden personeli ekler; sonra satırındaki **anahtar simgesi → Hesap Erişimi** ile ilk şifreyi verir. Bu ekran mevcut müşteri/çalışan şifresini de yenileyebilir. Pasif kayıt giriş yapamaz. Girişte rol seçilmez; sistem hesabın rolünü veritabanından alır.
+Üç demo hesabının başlangıç şifresi **`Salon2026!`**. Uygulama girişten sonra hesabın rolüne uygun paneli açar. Yeni müşteri **Kayıt Ol** ekranından hesap açabilir. Yeni çalışan için yönetici, **Çalışan Yönetimi** ekranında personeli ekleyip **Hesap Erişimi** üzerinden ilk şifreyi belirler.
 
-## Hocaya gösterim sırası
+## Bir randevuyu baştan sona deneyin
 
-1. Genel sayfa, hizmetler, uzmanlar ve giriş/kayıt ekranını gösterin. Yeni bir müşteri oluşturup giriş yapın; hesabın kendi boş randevu listesi açılır.
-2. Hizmet → uzman → uygun tarih/saat → not/kampanya → onay ile randevu oluşturun. Cilt Bakımı için geçerli tarihte `ISILTI15`, 1500 TL tutarı 1275 TL yapar. Yeni randevu **Onay Bekliyor** olarak kaydolur.
-3. Yöneticiyle giriş yapın; randevuyu açın, uygun çalışanı atayın ve onaylayın. Diğer tarayıcı/pencere eski revision uyarısı alırsa güncel veriyi yükleyip işlemi tekrar uygulayın.
-4. Atanan çalışanla giriş yapın; takvim ve randevu detayından işlem notunu/kullanılan ürünleri kaydedin, **İşlemi Tamamla** seçin. Çalışan yalnızca kendine atanmış kayıtları yönetebilir.
-5. Yöneticiyle randevuyu **Tamamlandı** yapın. Ödemeler ekranında oluşan tek kaydı Nakit/Ödendi ve tarih ile güncelleyin. Bu, salonda alınan ödemenin kayıt işlemidir.
-6. Müşteriyle geçmişten değerlendirme ekleyin. Favori, profil ve fotoğrafı değiştirip sayfayı yenileyin. Kayıtların kaldığını gösterin.
-7. Yöneticiyle müşteri/çalışan/hizmet/ürün/kampanya yönetimini, stok eklemeyi, grafik/rapor/CSV'yi ve salon ayarlarını gösterin.
-8. Sunucuyu kapatıp yeniden açın. Randevu ve diğer kayıtların SQL Server'da kaldığını gösterin. Veritabanının elle sıfırlanması gerekmez.
+1. **Müşteri** hesabıyla bir hizmet, uzman ve uygun saat seçip randevuyu kaydedin. Randevu listenizde **Onay Bekliyor** durumunu göreceksiniz.
+2. **Yönetici** hesabıyla aynı randevuyu açın, uygun çalışanı atayın ve randevuyu onaylayın.
+3. **Atanan çalışan** hesabıyla takvimden randevuyu açın. İşlem notunu ve kullanılan ürünleri kaydedip **İşlemi Tamamla** seçeneğine basın.
+4. **Yönetici** hesabıyla randevuyu **Tamamlandı** olarak işaretleyin. **Ödemeler** ekranında bu randevu için oluşan kayda, salonda alınan ödemenin yöntemini ve tarihini girin.
+5. **Müşteri** hesabına dönüp randevu geçmişinden tamamlanan işlemi değerlendirin.
 
-Randevu oluşturma ve saat değiştirme sunucunun tüm doluluk bilgisini kullanır. Başka müşterilerin kimlikleri müşteriye gönderilmez. Pazar/geçmiş tarih/kapalı saat, çakışma, pasif kişi/hizmet ve uygunsuz çalışan Java servisinde reddedilir. Fiyat ve süre tarayıcıdan gelen değere güvenilmeden hesaplanır. Ödeme geçmişi olan kayıtlar korunur.
+## SQL Server ile çalıştırma
 
-## Şifre ve bildirim gösterimi
+Uygulamanın varsayılan profili `sqlserver` olup Windows kimlik doğrulamasıyla `localhost:1433` üzerindeki `LumiereSalon` veritabanına bağlanır. H2 ve SQL Server kendi kayıtlarını ayrı tutar.
 
-Profilde mevcut şifre doğrulanarak yeni şifre kaydedilir ve yeniden giriş istenir. Girişte **Beni Hatırla** gerçek süreli çerez oluşturur. Çıkış oturumu ve hatırlama çerezini temizler. Şifre değişikliği veya yönetici sıfırlaması eski oturumları geçersiz kılar.
+1. Windows'ta **JDK 21 x64** kullanın ve SQL Server hizmetini başlatın. Varsayılan `MSSQLSERVER` örneği ve `sqlcmd` kuruluysa aşağıdaki komut `LumiereSalon` veritabanını hazırlar.
 
-**Şifremi Unuttum** e-posta adresine 30 dakika geçerli, tek kullanımlık bağlantı hazırlar. Varsayılan ders/sunum ayarında e-posta içeriği sunucunun özel **data/mail-outbox/** klasöründe `.txt` dosyasıdır. Dosyadaki bağlantıyı tarayıcıda açıp yeni şifreyi belirleyin. Bağlantının kendisi veritabanında açık halde tutulmaz; özeti saklanır. Bu klasör HTTP ile yayınlanmaz ve teslim ZIP'ine eklenmez.
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\Setup-SqlServer.ps1
+   ```
 
-Yönetici randevu düzenleme ekranında **E-posta hatırlatması gönder / gönderildi** seçeneğini işaretleyip kaydederse hatırlatma aynı teslim mekanizmasıyla oluşturulur. Müşterinin e-posta bildirim tercihi kapalıysa gönderim reddedilir. Tamamlanan/iptal/geçmiş randevu için yeni hatırlatma gönderilmez.
+   Betik TCP'nin kapalı olduğunu bildirirse, diğer SQL istemcilerini kapatıp aynı komutu yönetici PowerShell oturumunda `-EnableLocalTcp` ekleyerek çalıştırın. Bu seçenek mevcut TCP ayarlarını yedekler, yerel erişimi açar ve SQL Server hizmetini yeniden başlatır.
 
-Gerçek e-posta için ortam değişkenleri ayarlanır:
+2. Proje klasöründe `.\gradlew.bat bootRun` çalıştırın. Gradle, Windows kimlik doğrulaması için gereken JDBC dosyasını hazırlar. Uygulama [aynı yerel adreste](http://127.0.0.1:4173) açılır.
+
+<details>
+<summary>Farklı bir SQL Server veya SQL kullanıcı hesabı kullanıyorsanız</summary>
+
+Hedef sunucuda veritabanını oluşturun ve uygulama kullanıcısına tablo oluşturma, okuma ve yazma yetkisi verin. PowerShell'de aşağıdaki örnek değerleri kendi bağlantı bilgilerinizle değiştirip uygulamayı aynı terminalden başlatın.
+
+```powershell
+$env:SALON_DB_URL='jdbc:sqlserver://sunucu:1433;databaseName=LumiereSalon;encrypt=true'
+$env:SALON_DB_USERNAME='kullanici'
+$env:SALON_DB_PASSWORD='parola'
+.\gradlew.bat bootRun
+```
+
+</details>
+
+## Proje yapısı
+
+Proje, `demo14` örneğindeki Gradle ve Spring MVC düzenini kullanır. Java 21 ve Spring Boot 3.5.6 ile geliştirilmiştir. Sayfaları Thymeleaf oluşturur, oturum ve rol denetimini Spring Security yürütür, kayıtları Spring Data JPA yönetir.
+
+| `demo14` örneği | Lumière'da randevu oluştururken |
+| --- | --- |
+| Thymeleaf formu | [Randevu formu](src/main/resources/templates/customer-booking.html) seçilen hizmeti, uzmanı ve saati gönderir. |
+| `BookController` | [CustomerController](src/main/java/com/lumiere/salon/CustomerController.java) formu alır ve doğrular. |
+| `BookService` | [SalonService](src/main/java/com/lumiere/salon/SalonService.java) müsaitliği kontrol eder, fiyatı ve süreyi hesaplar. |
+| `Book` ve `BookRepository` | [Appointment](src/main/java/com/lumiere/salon/Appointment.java) randevuyu temsil eder. [AppointmentRepository](src/main/java/com/lumiere/salon/AppointmentRepository.java) veritabanı erişimini sağlar. |
+
+Sayfa şablonları [templates](src/main/resources/templates), CSS, JavaScript ve görseller [static](src/main/resources/static), Java testleri ise [src/test](src/test/java/com/lumiere/salon) altında bulunur.
+
+## Test ve derleme
+
+Komutları proje kökünde çalıştırın. IntelliJ IDEA kullanıyorsanız bu klasörü Gradle projesi olarak açıp **Gradle JVM** için **JDK 21** seçin.
+
+| İşlem | Windows PowerShell komutu |
+| --- | --- |
+| Java testlerini çalıştırma | `.\gradlew.bat test` |
+| JavaScript, demo verileri ve sayfa bağlantılarını kontrol etme | `npm.cmd run check` (Node.js 22 veya üzeri) |
+| Çalıştırılabilir JAR ve Windows SQL Server bağlantı dosyasını hazırlama | `.\gradlew.bat bootJar prepareSqlServerAuth` |
+
+Derleme çıktısı `build/libs/lumiere-salon-1.0.0.jar` dosyasıdır. Derlemeden sonra Node.js kurulu Windows bilgisayarlarda **FINAL-YEREL-H2.cmd** ile H2 profilini, **FINAL-BASLAT.cmd** ile SQL Server profilini açabilirsiniz.
+
+## Şifre sıfırlama ve e-posta
+
+Yerel demoda **Şifremi Unuttum** ekranından istek gönderdiğinizde e-posta içeriği `data/mail-outbox/` klasörüne yazılır. En yeni `.txt` dosyasındaki bağlantıyı açarak şifrenizi yenileyebilirsiniz. Bağlantı tek kullanımlıktır ve 30 dakika geçerlidir. Yöneticinin gönderdiği randevu hatırlatmaları da aynı klasöre kaydedilir.
+
+<details>
+<summary>SMTP üzerinden e-posta gönderimini açma</summary>
+
+Aşağıdaki örnek ayarları e-posta sağlayıcınıza göre doldurun ve uygulamayı aynı terminalden yeniden başlatın.
 
 ```powershell
 $env:SALON_MAIL_ENABLED='true'
-$env:SALON_MAIL_FROM='salon@kendi-alaniniz.com'
-$env:SPRING_MAIL_HOST='smtp.kendi-saglayiciniz.com'
+$env:SALON_MAIL_FROM='salon@example.com'
+$env:SPRING_MAIL_HOST='smtp.example.com'
 $env:SPRING_MAIL_PORT='587'
-$env:SPRING_MAIL_USERNAME='kendi-hesabiniz'
-$env:SPRING_MAIL_PASSWORD='kendi-uygulama-sifreniz'
+$env:SPRING_MAIL_USERNAME='kullanici'
+$env:SPRING_MAIL_PASSWORD='uygulama-parolasi'
 $env:SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH='true'
 $env:SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE='true'
 ```
 
-SMS/telefon seçenekleri iletişim tercihidir; SMS sağlayıcısı bağlı değildir. Ödeme ekranı çevrimiçi kart çekmez. Sosyal medya ve başlangıç salon bilgileri temsili ders verileridir. Bu kapsamlar uygulama çalışıyormuş gibi taklit edilmez.
+Şifre sıfırlama bağlantılarında kullanılan adresi `SALON_PUBLIC_URL` ile belirleyebilirsiniz.
 
-## Başka bilgisayar ve SQL Server kurulumu
-
-SQL Server profili için Java 21 x64 ve SQL Server gerekir. Hazır teslim JAR'ı bağımlılıklarını içerir. Windows tümleşik giriş için Microsoft JDBC DLL'i `build/native/` içinde bulunur. Kaynaktan derlerken `prepareSqlServerAuth` görevi bu dosyayı hazırlar.
-
-Varsayılan yerel MSSQLSERVER örneğinde SQL komut satırı aracı `sqlcmd` kuruluysa:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/Setup-SqlServer.ps1
-```
-
-TCP kapalıysa **Windows yönetici terminalinde** aynı komuta `-EnableLocalTcp` eklenir. Betik eski TCP ayarını `.tools/sqlserver-tcp-before-*.reg` olarak yedekler, yalnızca 127.0.0.1 ve ::1 erişimini açar, hizmeti bir kez yeniden başlatır ve yalnızca yoksa `LumiereSalon` veritabanını oluşturur. Diğer SQL istemcileri açıkken yeniden başlatma yapmaz. Mevcut veritabanlarını silmez. Bu bilgisayarda bu yerel kurulum uygulanmış ve Microsoft JDBC bağlantısı doğrulanmıştır.
-
-Farklı SQL örneği veya SQL kullanıcı adıyla bağlantı için:
-
-```powershell
-$env:SALON_DB_URL='jdbc:sqlserver://sunucu:1433;databaseName=LumiereSalon;encrypt=true;trustServerCertificate=true'
-$env:SALON_DB_USERNAME='kendi-sql-kullaniciniz'
-$env:SALON_DB_PASSWORD='kendi-sql-parolaniz'
-npm run start:final
-```
-
-Windows tümleşik varsayılan adresinde `integratedSecurity=true;authenticationScheme=NativeAuthentication` bulunur; SQL şifreli bağlantıda bunlar yazılmaz. Veritabanı önceden bulunmalıdır; JPA uygulama tablolarını ve ilişkilerini oluşturur. Kullanıcıya bu veritabanında uygun tablo/veri yetkisi verilmelidir. Hocanın örneğindeki bağlantı parolası kopyalanmamıştır.
-
-SQL Server olmayan bilgisayarda `FINAL-YEREL-H2.cmd` ile ek yerel seçenek kullanılabilir. Bu da aynı frontend/backend'i ve gerçek hesapları çalıştırır; veriyi **data/lumiere.mv.db** içinde tutar. SQL ve H2 kayıtları ayrı veritabanlarıdır. Sunumda hangi profilin kullanıldığı açıkça belirtilmelidir.
-
-## Kaynakları değiştirmek ve derlemek
-
-```powershell
-npm run check
-npm run check:spring
-npm run build
-npm run start:final
-```
-
-Node olmadan JAVA_HOME ayarlı terminalde `gradlew.bat test bootJar prepareSqlServerAuth` kullanılabilir. Hazır kaynak JAR'ını doğrudan açmak için:
-
-```powershell
-java -Djava.library.path=build/native -jar build/libs/lumiere-salon-1.0.0.jar
-```
-
-Sunucunun adresi 127.0.0.1'dir. PORT ile port değiştirilebilir. Ayrı alan adında şifre yenileme için SALON_PUBLIC_URL ayarlanır.
-
-## Hocanın örneğiyle eşleşme
-
-| Örnek proje | Salon projesi |
-| --- | --- |
-| `BookController`, görünüm adı ve form POST | Public/Customer/Employee/AdminController ve Thymeleaf görünümleri. Müşteri randevu oluşturma ve saat değiştirme POST istekleri `CustomerController` içindeki formlara bağlanır. |
-| `BookService` | SalonService, AccountService ve iş kuralları |
-| `BookRepository extends JpaRepository` | Her salon entity'si için ayrı repository |
-| `Book @Entity` | Customer, Employee, Treatment, Appointment, Payment ve diğer entity'ler |
-| Thymeleaf / templates / statik dosyalar | Model bootstrap, th:action/th:field/th:replace, templates ve static |
-| SQL Server JDBC / Hibernate | Varsayılan sqlserver profili ve gerçek ilişkisel tablolar |
-| Gradle / Java 21 / Boot 3.5.6 | Aynı sürüm ve Wrapper yapısı |
-
-Randevu oluşturmayı sunumda göstermek için `src/main/resources/templates/customer-booking.html` içindeki `th:action` ve `th:field` alanlarından başlayın. Java sınıflarını örnekteki gibi tek pakette, `src/main/java/com/lumiere/salon/` altında bulabilirsiniz. `CustomerController` formu `@ModelAttribute` ve `@Valid` ile alır. `SalonService` fiyatı, müsaitliği ve kayıt yetkisini kontrol eder. Kayıt, `AppointmentRepository` üzerinden veritabanına yazılır. JavaScript seçim adımlarını ve müsait saat listesini yönetir. Diğer panel işlemleri REST uçlarını kullanır.
-
-Belgelerde salon projesine özel ayrı rubrik bulunmadığından, hocanın tüm değerlendirme maddelerinin kesin karşılandığı iddiası yerine bu örnek yapı ve mevcut işlevler esas alınmıştır.
+</details>
