@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+*.log
+artifacts/
+target/
+.tools/
+tmp/
+.gradle/
+.idea/
+*.iml
+build/
+data/
+.env

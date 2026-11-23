@@ -1,0 +1,15 @@
+{
+  "name": "lumiere-final",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spring Boot, Thymeleaf, JPA and SQL Server salon management",
+  "scripts": {
+    "start": "node tools/run-final.mjs",
+    "start:final": "node tools/run-final.mjs",
+    "start:local": "node tools/run-final.mjs --local",
+    "start:spring": "node tools/spring.mjs bootRun",
+    "check": "node tools/check.mjs",
+    "check:spring": "node tools/spring.mjs test",
+    "build": "node tools/spring.mjs bootJar prepareSqlServerAuth"
+  }
+}

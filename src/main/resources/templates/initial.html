@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<main th:fragment="content" class="container py-5">
+  <h1 th:text="${salonState.settings.name}">Lumière Beauty Studio</h1>
+  <p>Salon ve randevu yönetimi</p>
+  <div th:if="${loginForm != null}">
+    <form th:action="@{/login}" th:object="${loginForm}" method="post">
+      <label>E-posta <input type="email" th:field="*{email}" required></label>
+      <label>Şifre <input type="password" name="password" required></label>
+      <p th:if="${#fields.hasErrors('*')}" th:errors="*{all}"></p>
+      <button type="submit">Giriş Yap</button>
+    </form>
+  </div>
+  <ul>
+    <li th:each="service : ${salonState.services}" th:if="${service.status == 'Aktif'}">
+      <span th:text="${service.name}">Bakım</span>
+      <span th:text="${service.duration} + ' dakika'">60 dakika</span>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

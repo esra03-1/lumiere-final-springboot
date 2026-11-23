@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Web Tabanlı Güzellik Salonu ve Randevu Yönetim Sistemi — Spring Boot ve Thymeleaf ile salon yönetimi.">
+  <meta name="_csrf" th:content="${_csrf.token}">
+  <meta name="_csrf_header" th:content="${_csrf.headerName}">
+  <meta name="_csrf_parameter" th:content="${_csrf.parameterName}">
+  <meta name="theme-color" content="#31574a">
+  <title>Randevularım | Lumière Beauty Studio</title>
+  <link rel="icon" href="/images/favicon.svg" th:href="@{/images/favicon.svg}" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+  <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css" th:href="@{/vendor/icons/bootstrap-icons.min.css}">
+  <link rel="stylesheet" href="/css/base.css" th:href="@{/css/base.css}">
+</head>
+<body data-role="employee" data-page="appointments" data-root="/" th:data-root="@{/}" data-routing="controller">
+  <!-- Erişim ve kullanıcı verileri Spring Security tarafından denetlenir. -->
+  <div id="app"><main th:replace="~{initial :: content}"></main></div>
+  <noscript><div style="padding:40px;font-family:sans-serif">Lumière salon uygulamasını kullanmak için JavaScript'i etkinleştirin.</div></noscript>
+  <div class="modal fade" id="app-modal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"></div></div></div>
+  <div id="toast-region" class="toast-container position-fixed bottom-0 end-0 p-3" aria-live="polite" aria-atomic="false"></div>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js" th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}" defer></script>
+  <script src="/vendor/chart/chart.umd.js" th:src="@{/vendor/chart/chart.umd.js}" defer></script>
+  <script th:inline="javascript">window.SalonBootstrap = /*[[${salonState}]]*/ null; window.SalonFormError = /*[[${formError}]]*/ null;</script>
+  <script th:each="file : ${scripts}" th:src="@{'/js/' + ${file} + '.js'}" defer></script>
+</body>
+</html>
