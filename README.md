@@ -65,14 +65,9 @@ $env:SALON_DB_PASSWORD='parola'
 
 ## Proje yapısı
 
-Proje, `demo14` örneğindeki Gradle ve Spring MVC düzenini kullanır. Java 21 ve Spring Boot 3.5.6 ile geliştirilmiştir. Sayfaları Thymeleaf oluşturur, oturum ve rol denetimini Spring Security yürütür, kayıtları Spring Data JPA yönetir.
+Lumière, Java 21 ve Spring Boot 3.5.6 ile geliştirilmiştir. Sayfaları Thymeleaf oluşturur, oturum ve rol denetimini Spring Security yürütür, kayıtları Spring Data JPA yönetir.
 
-| `demo14` örneği | Lumière'da randevu oluştururken |
-| --- | --- |
-| Thymeleaf formu | [Randevu formu](src/main/resources/templates/customer-booking.html) seçilen hizmeti, uzmanı ve saati gönderir. |
-| `BookController` | [CustomerController](src/main/java/com/lumiere/salon/CustomerController.java) formu alır ve doğrular. |
-| `BookService` | [SalonService](src/main/java/com/lumiere/salon/SalonService.java) müsaitliği kontrol eder, fiyatı ve süreyi hesaplar. |
-| `Book` ve `BookRepository` | [Appointment](src/main/java/com/lumiere/salon/Appointment.java) randevuyu temsil eder. [AppointmentRepository](src/main/java/com/lumiere/salon/AppointmentRepository.java) veritabanı erişimini sağlar. |
+Müşteri [randevu formunu](src/main/resources/templates/customer-booking.html) gönderdiğinde [CustomerController](src/main/java/com/lumiere/salon/CustomerController.java) formu alır ve doğrular. [SalonService](src/main/java/com/lumiere/salon/SalonService.java) seçilen saatin müsaitliğini kontrol eder, fiyatı ve süreyi hesaplar. [Appointment](src/main/java/com/lumiere/salon/Appointment.java) randevuyu temsil eder ve [AppointmentRepository](src/main/java/com/lumiere/salon/AppointmentRepository.java) üzerinden kaydedilir.
 
 Sayfa şablonları [templates](src/main/resources/templates), CSS, JavaScript ve görseller [static](src/main/resources/static), Java testleri ise [src/test](src/test/java/com/lumiere/salon) altında bulunur.
 
