@@ -1,10 +1,20 @@
 # Lumière · Güzellik salonu ve randevu yönetimi
 
+**[Canlı demoyu aç](https://esra03-1.github.io/lumiere-final-springboot/)** · [Demo panellerini seç](https://esra03-1.github.io/lumiere-final-springboot/login.html) · [GitHub deposu](https://github.com/esra03-1/lumiere-final-springboot)
+
 Lumière, müşterilerin bakım randevusu alabildiği, uzmanların günlük programlarını takip ettiği ve salon yöneticisinin ödemelerle stokları izlediği bir Spring Boot uygulamasıdır. Üç panel aynı randevu kaydını kullanır. Yönetici bir randevuyu onayladığında müşteri güncel durumunu, uzman ise kendi takvimindeki saati görür.
 
 [Hızlı başlangıç](#h2-ile-hızlı-başlangıç) · [Demo hesapları](#demo-hesapları) · [Ekran görüntüleri](#ekran-görüntüleri) · [SQL Server](#sql-server-ile-çalıştırma) · [Proje yapısı](#proje-yapısı)
 
 ![Lumière ana sayfasında hizmetleri inceleme ve randevu oluşturma seçenekleri](docs/screenshots/ana-sayfa.png)
+
+## Canlı demo
+
+[GitHub Pages demosunda](https://esra03-1.github.io/lumiere-final-springboot/) **Demo panelleri** menüsünden şifresiz rol seçin. Müşteri olarak randevu oluşturun, aynı sekmede **Panel seç** ile yöneticiye geçin ve talebi inceleyin. Çalışan panelinde uzmanın takvimini görebilirsiniz.
+
+Demo yalnızca örnek verilerle çalışır. Kişisel bilgi girmeyin. Değişiklikler aynı gün içinde o sekmede kalır. **Örnek verileri sıfırla** ile başlangıç durumuna dönebilirsiniz. Gerçek randevu, ödeme ve e-posta işlemi yapılmaz.
+
+Spring Boot, oturum denetimi, REST API ve kalıcı veritabanı için aşağıdaki H2 veya SQL Server kurulumunu kullanın. [Yayın iş akışı](.github/workflows/pages.yml) yalnızca demo sayfalarını ve statik dosyaları yayımlar.
 
 ## Ekran görüntüleri
 
@@ -41,7 +51,7 @@ macOS ve Linux
 ./gradlew bootRun --args='--spring.profiles.active=demo'
 ```
 
-[Uygulamayı açın](http://127.0.0.1:8080) ve **Giriş Yap** seçeneğinden bir demo hesabıyla oturum açın. Sunucuyu durdurmak için **Ctrl+C** kullanın. H2, değişiklikleri `data/lumiere.mv.db` dosyasında saklar.
+[Yerel uygulamayı açın](http://127.0.0.1:8080) ve **Giriş Yap** seçeneğinden bir demo hesabıyla oturum açın. Sunucuyu durdurmak için **Ctrl+C** kullanın. H2, değişiklikleri `data/lumiere.mv.db` dosyasında saklar.
 
 ## Demo hesapları
 
@@ -108,7 +118,7 @@ Sayfa şablonları [templates](src/main/resources/templates), CSS, JavaScript ve
 
 ### Yönetici randevu ekranı
 
-Yönetici panelinde **Randevular → Liste görünümü** yolunu izleyin. [Liste](http://127.0.0.1:8080/admin/randevular) sayfasında müşteri, uzman, hizmet, saat, ücret ve durum görünür. Yeni randevu oluşturabilir, kayıtları düzenleyebilir veya silebilirsiniz. Ödeme ve değerlendirme geçmişi bulunan randevular korunur.
+Yönetici panelinde **Randevular → Liste görünümü** yolunu izleyin. [Yerel liste](http://127.0.0.1:8080/admin/randevular) sayfasında müşteri, uzman, hizmet, saat, ücret ve durum görünür. Yeni randevu oluşturabilir, kayıtları düzenleyebilir veya silebilirsiniz. Ödeme ve değerlendirme geçmişi bulunan randevular korunur.
 
 [AppointmentController](src/main/java/com/example/demo/AppointmentController.java) liste ve formları, [AppointmentRestController](src/main/java/com/example/demo/AppointmentRestController.java) JSON isteklerini karşılar. İkisi de [AppointmentService](src/main/java/com/example/demo/AppointmentService.java) üzerinden aynı salon kurallarını uygular.
 
