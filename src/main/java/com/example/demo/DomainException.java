@@ -1,0 +1,10 @@
+package com.example.demo;
+
+import org.springframework.http.HttpStatus;
+
+public class DomainException extends RuntimeException {
+    private final HttpStatus status;
+    public DomainException(String message) { this(message, HttpStatus.BAD_REQUEST); }
+    public DomainException(String message, HttpStatus status) { super(message); this.status = status; }
+    public HttpStatus getStatus() { return status; }
+}

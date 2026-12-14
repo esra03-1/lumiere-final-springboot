@@ -19,7 +19,7 @@ if (!existsSync(jar)) {
 }
 const native = packaged ? 'calistir/native' : 'build/native';
 const java = env.JAVA_HOME ? join(env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java') : 'java';
-console.log(`Lumière final · ${env.SPRING_PROFILES_ACTIVE} · http://127.0.0.1:${env.PORT || 4173}`);
+console.log(`Lumière final · ${env.SPRING_PROFILES_ACTIVE} · http://127.0.0.1:${env.PORT || 8080}`);
 const child = spawn(java, ['-Dfile.encoding=UTF-8', '-Djava.library.path=' + resolve(native), '-jar', resolve(jar)], { env, stdio: 'inherit', windowsHide: true });
 child.on('error', error => { console.error('Java 21 kurulumu / JAVA_HOME kontrol edilmeli. ' + error.message); process.exitCode = 1; });
 child.on('exit', code => { process.exitCode = code ?? 1; });

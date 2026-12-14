@@ -13,7 +13,7 @@
   display:flex;
   align-items:center;
   gap:10px;
-  color:var(--sage)
+  color:var(--berry)
 }
 .brand-mark {
   font-family:Georgia,serif;
@@ -22,7 +22,7 @@
   place-items:center;
   width:41px;
   height:45px;
-  border:1px solid #aabcb0;
+  border:1px solid #edacc9;
   border-radius:20px 20px 7px 7px;
   line-height:1
 }
@@ -37,7 +37,7 @@
   font-size:8px;
   letter-spacing:2.4px;
   text-transform:uppercase;
-  color:#8b978d;
+  color:#73576c;
   margin-top:5px
 }
 .sidebar-brand {
@@ -46,7 +46,7 @@
 .workspace-label {
   font-size:9px;
   letter-spacing:1.8px;
-  color:#a0a9a2;
+  color:#73576c;
   padding:12px 15px 8px;
   font-weight:600
 }
@@ -58,7 +58,7 @@
   display:flex;
   align-items:center;
   gap:12px;
-  color:#7b857e;
+  color:#73576c;
   font-size:12px;
   padding:11px 13px;
   border-radius:8px;
@@ -70,8 +70,8 @@
   display:inline-block
 }
 .sidebar-nav a.active {
-  background:var(--sage-light);
-  color:var(--sage);
+  background:var(--berry-light);
+  color:var(--berry);
   font-weight:600
 }
 .sidebar-nav a.active:before {
@@ -80,17 +80,17 @@
   left:0;
   width:3px;
   height:26px;
-  background:var(--sage);
+  background:var(--berry);
   border-radius:0 3px 3px 0
 }
 .sidebar-nav a:hover {
-  background:#f5f7f3;
-  color:var(--sage)
+  background:#fff4f8;
+  color:var(--berry)
 }
 .sidebar-nav .nav-count {
   margin-left:auto;
-  background:#e6eee4;
-  color:var(--sage);
+  background:#ffdbeb;
+  color:var(--berry);
   border-radius:4px;
   padding:0 5px;
   font-size:10px
@@ -100,7 +100,7 @@
   padding:15px 9px 0
 }
 .sidebar-help {
-  background:#f7f5ef;
+  background:#fff0e5;
   padding:14px;
   border-radius:10px;
   font-size:11px;
@@ -128,7 +128,7 @@
   display:flex;
   align-items:center;
   gap:10px;
-  color:#a0aaa1;
+  color:#73576c;
   font-size:12px
 }
 .topbar-right {
@@ -160,7 +160,7 @@
   background:none;
   border:0;
   position:relative;
-  color:#697c6e;
+  color:#73576c;
   font-size:19px
 }
 .topbar-bell:after {
@@ -201,7 +201,7 @@
   padding:18px 0;
   margin-top:28px;
   font-size:10px;
-  color:#99a198
+  color:#73576c
 }
 .mobile-toggle {
   display:none
@@ -230,7 +230,7 @@
   font-size:12px
 }
 .public-links .active {
-  color:var(--sage);
+  color:var(--berry);
   font-weight:600
 }
 .public-actions {
@@ -239,7 +239,7 @@
   gap:12px
 }
 .hero {
-  background:#f0f2e9;
+  background:#ffe9ed;
   overflow:hidden
 }
 .hero-grid {
@@ -261,10 +261,10 @@
   margin:21px 0 24px
 }
 .hero h1 em {
-  color:#748976
+  color:#bb195a
 }
 .hero-copy p {
-  color:#788273;
+  color:#62445a;
   max-width:450px;
   line-height:1.9
 }
@@ -288,7 +288,7 @@
   background:#fff;
   padding:20px 24px;
   border-radius:11px;
-  box-shadow:0 10px 35px #253b3610;
+  box-shadow:0 10px 35px #37193410;
   display:flex;
   align-items:center;
   gap:15px
@@ -301,7 +301,7 @@
 }
 .trust-row small {
   font-size:10px;
-  color:#8a9385
+  color:#73576c
 }
 .public-stats {
   border-bottom:1px solid var(--line);
@@ -326,25 +326,25 @@
   color:var(--muted)
 }
 .public-footer {
-  background:#263d32;
-  color:#b9c7b9;
+  background:#351431;
+  color:#f6d9e9;
   padding:60px 0 25px
 }
 .public-footer h3 {
-  color:#e6ece1;
+  color:#fff4fb;
   font-size:14px
 }
 .public-footer a {
-  color:#bdc8bd
+  color:#ffd5e4
 }
 .public-footer .brand {
-  color:#f2f3e9
+  color:#fff8fb
 }
 .public-footer .brand small {
-  color:#b7c2b6
+  color:#ffd0de
 }
 .public-footer .brand-mark {
-  border-color:#829580
+  border-color:#dc8db5
 }
 .public-footer p {
   font-size:12px
@@ -364,7 +364,7 @@
   background:white
 }
 .auth-art {
-  background:linear-gradient(0deg,#183d29c9,#183d2930),url('../images/facial.jpg') center/cover;
+  background:linear-gradient(0deg,#411233c9,#41123330),url('../images/facial.jpg') center/cover;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
@@ -412,9 +412,9 @@
   cursor:pointer
 }
 .auth-role:has(input:checked) {
-  border-color:var(--sage);
-  background:var(--sage-light);
-  color:var(--sage)
+  border-color:var(--berry);
+  background:var(--berry-light);
+  color:var(--berry)
 }
 .auth-role i {
   display:block;
@@ -426,7 +426,7 @@
   opacity:0
 }
 .auth-role:focus-within {
-  outline:2px solid var(--sage);
+  outline:2px solid var(--berry);
   outline-offset:2px
 }
 .auth-back {
@@ -637,4 +637,59 @@
   .section-space {
     padding:50px 0
   }
+}
+
+.brand-mark {
+  color:white;
+  background:linear-gradient(145deg,#e13c68,var(--berry-dark));
+  border:0;
+  font-style:italic
+}
+.public-links a:not(.active) { color:var(--ink) }
+.public-links a:hover { color:var(--berry) }
+.public-links { font-size:14px }
+.hero,.welcome-banner {
+  background:radial-gradient(ellipse at 95% 100%,#ffc9a8,transparent 51%),
+    linear-gradient(114deg,#fff6ed 3%,#ffe3ed 52%,#ffc1dd)
+}
+.hero h1 { color:var(--plum) }
+.hero h1 em { color:#b31957 }
+.hero-copy p { font-size:16px;line-height:1.7 }
+.hero .btn,.public-actions .btn { border-radius:28px;padding-inline:21px }
+.hero .btn-outline-primary { background-color:#fff9fa99;color:var(--berry-dark);border-color:#bd4c79 }
+.hero .btn-outline-primary:hover { background-color:var(--berry);color:white }
+.hero-visual { isolation:isolate }
+.hero-visual::before {
+  content:"";
+  position:absolute;
+  inset:-12px 10px 12px -12px;
+  border:1px solid #c34b8190;
+  border-radius:180px 180px 14px 14px;
+  z-index:-1
+}
+.hero-visual>img { box-shadow:0 17px 36px #83234a24 }
+.hero-float { border-radius:18px;box-shadow:0 12px 34px #69173729 }
+.public-stats { background:var(--plum);color:white;border:0 }
+.public-stat { border-color:#ffffff29 }
+.public-stat strong { color:#ffbb9f;font-size:31px }
+.public-stat span { color:#fff0f6;font-size:12px }
+.trust-row small { font-size:12px }
+.auth-art { background-image:linear-gradient(10deg,#370f30ed,#8e23484a 65%,#3c123474),url('../images/facial.jpg') }
+.auth-art .brand small { color:white }
+.auth-form { background:linear-gradient(135deg,#fff,#fff1f6) }
+.sidebar-nav a { font-size:13px }
+.sidebar-nav a.active,.sidebar-nav a.active:hover {
+  background:linear-gradient(105deg,var(--plum),#ae225c);
+  color:white
+}
+.sidebar-nav a.active:before { background:var(--coral) }
+.sidebar-help { background:linear-gradient(120deg,#ffe1eb,#ffecdc) }
+@media(max-width:575px) {
+  .hero h1 { font-size:clamp(36px,10vw,48px);letter-spacing:-1.5px }
+  .hero-copy p { font-size:15px }
+  .hero .btn { padding-inline:13px }
+  .public-stat strong { font-size:24px }
+  .public-stat span { font-size:10px;display:block }
+  .hero-float { left:-8px }
+  .public-actions .btn { padding-inline:12px }
 }

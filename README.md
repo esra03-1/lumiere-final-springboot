@@ -1,21 +1,47 @@
-# Lumière | Güzellik Salonu ve Randevu Yönetimi
+# Lumière · Güzellik salonu ve randevu yönetimi
 
-Lumière, bir güzellik salonunda randevunun alınmasından ödeme kaydına kadar tüm süreci takip eden bir Spring Boot uygulamasıdır. Müşteri hizmet ve uzman seçerek randevu alır, çalışan kendi takvimini ve işlem notlarını yönetir, yönetici ise randevuları onaylar ve ödemeleri takip eder.
+Lumière, müşterilerin bakım randevusu alabildiği, uzmanların günlük programlarını takip ettiği ve salon yöneticisinin ödemelerle stokları izlediği bir Spring Boot uygulamasıdır. Üç panel aynı randevu kaydını kullanır. Yönetici bir randevuyu onayladığında müşteri güncel durumunu, uzman ise kendi takvimindeki saati görür.
+
+[Hızlı başlangıç](#h2-ile-hızlı-başlangıç) · [Demo hesapları](#demo-hesapları) · [Ekran görüntüleri](#ekran-görüntüleri) · [SQL Server](#sql-server-ile-çalıştırma) · [Proje yapısı](#proje-yapısı)
+
+![Lumière ana sayfasında hizmetleri inceleme ve randevu oluşturma seçenekleri](docs/screenshots/ana-sayfa.png)
+
+## Ekran görüntüleri
+
+Görüntüler uygulamanın H2 demo verileriyle çalışan sürümünden alınmıştır. Görselleri büyütmek için üzerlerine tıklayabilirsiniz.
+
+| Müşteri · Yeni randevu | Çalışan · Haftalık takvim |
+| --- | --- |
+| [![Hizmet seçimi, süre, fiyat ve randevu özeti](docs/screenshots/randevu.png)](docs/screenshots/randevu.png) | [![Uzmanın gün ve saatlere göre randevuları](docs/screenshots/takvim.png)](docs/screenshots/takvim.png) |
+| Müşteri hizmeti ve uzmanı seçer. Uygun saatleri görür, süreyi ve ücreti kontrol ederek talebini gönderir. | Uzman kendisine atanan randevuları gün veya hafta görünümünde inceler. Randevu detayında işlem notlarını ve kullandığı ürünleri kaydeder. |
+
+| Yönetici · Salon özeti | Yönetici · Raporlar |
+| --- | --- |
+| [![Günlük randevular, bekleyen onaylar ve kritik stoklar](docs/screenshots/yonetim.png)](docs/screenshots/yonetim.png) | [![Tarih aralığına göre gelirler, iptal oranı ve hizmet dağılımı](docs/screenshots/raporlar.png)](docs/screenshots/raporlar.png) |
+| Yönetici onay bekleyen randevuları, kritik stokları ve bekleyen ödemeleri görür. Gerekirse randevuya başka bir uzman atar. | Yönetici tarih aralığını seçerek geliri, iptal oranını ve hizmet dağılımını inceler. Verileri CSV olarak indirebilir. |
 
 ## H2 ile hızlı başlangıç
 
-Projeyi kendi bilgisayarınızda denemek için **JDK 21** yeterlidir. Yerleşik H2 veritabanı ilk açılışta örnek kayıtlarla hazırlanır. İlk derlemede Gradle ve bağımlılıkları indirmek için internet erişimi gerekir.
+**JDK 21** kurulu olmalıdır. Gradle Wrapper depoya dahildir. İlk çalıştırmada bağımlılıkları indirmek için internet bağlantısı gerekir.
 
-1. Depoyu klonlayın veya ZIP olarak indirip çıkarın. `build.gradle` dosyasının bulunduğu klasörde bir terminal açın.
-2. Windows PowerShell'de aşağıdaki komutu çalıştırın. macOS ve Linux'ta `.\gradlew.bat` yerine `./gradlew` kullanın.
+```sh
+git clone https://github.com/esra03-1/lumiere-final-springboot.git
+cd lumiere-final-springboot
+```
 
-   ```powershell
-   .\gradlew.bat bootRun '--args=--spring.profiles.active=demo'
-   ```
+Windows PowerShell
 
-3. Tarayıcıda [Lumière ana sayfasını](http://127.0.0.1:4173) açın. **Giriş Yap** üzerinden aşağıdaki hesaplardan birini kullanın.
+```powershell
+.\gradlew.bat bootRun '--args=--spring.profiles.active=demo'
+```
 
-Uygulamayı durdurmak için terminalde `Ctrl+C` tuşlarına basın. Aynı klasörden tekrar başlattığınızda kayıtlarınız `data/lumiere.mv.db` dosyasından yüklenir.
+macOS ve Linux
+
+```sh
+./gradlew bootRun --args='--spring.profiles.active=demo'
+```
+
+[Uygulamayı açın](http://127.0.0.1:8080) ve **Giriş Yap** seçeneğinden bir demo hesabıyla oturum açın. Sunucuyu durdurmak için **Ctrl+C** kullanın. H2, değişiklikleri `data/lumiere.mv.db` dosyasında saklar.
 
 ## Demo hesapları
 
@@ -26,6 +52,8 @@ Uygulamayı durdurmak için terminalde `Ctrl+C` tuşlarına basın. Aynı klasö
 | Yönetici | `defne@example.com` | Randevu onaylama, çalışan atama, ödeme ve stok takibi, raporları görüntüleme |
 
 Üç demo hesabının başlangıç şifresi **`Salon2026!`**. Uygulama girişten sonra hesabın rolüne uygun paneli açar. Yeni müşteri **Kayıt Ol** ekranından hesap açabilir. Yeni çalışan için yönetici, **Çalışan Yönetimi** ekranında personeli ekleyip **Hesap Erişimi** üzerinden ilk şifreyi belirler.
+
+> **Kurulum notu** — Örnek hesaplar ilk kurulumda oluşturulur. Gerçek verilerle çalışmadan önce başlangıç parolasını `SALON_INITIAL_PASSWORD` ortam değişkeniyle belirleyin. Mevcut hesapların parolalarını hesap ayarlarından değiştirin.
 
 ## Bir randevuyu baştan sona deneyin
 
@@ -47,7 +75,7 @@ Uygulamanın varsayılan profili `sqlserver` olup Windows kimlik doğrulamasıyl
 
    Betik TCP'nin kapalı olduğunu bildirirse, diğer SQL istemcilerini kapatıp aynı komutu yönetici PowerShell oturumunda `-EnableLocalTcp` ekleyerek çalıştırın. Bu seçenek mevcut TCP ayarlarını yedekler, yerel erişimi açar ve SQL Server hizmetini yeniden başlatır.
 
-2. Proje klasöründe `.\gradlew.bat bootRun` çalıştırın. Gradle, Windows kimlik doğrulaması için gereken JDBC dosyasını hazırlar. Uygulama [aynı yerel adreste](http://127.0.0.1:4173) açılır.
+2. Proje klasöründe `.\gradlew.bat bootRun` çalıştırın. Gradle, Windows kimlik doğrulaması için gereken JDBC dosyasını hazırlar. Uygulama [aynı yerel adreste](http://127.0.0.1:8080) açılır.
 
 <details>
 <summary>Farklı bir SQL Server veya SQL kullanıcı hesabı kullanıyorsanız</summary>
@@ -65,11 +93,37 @@ $env:SALON_DB_PASSWORD='parola'
 
 ## Proje yapısı
 
+| Katman | Kullanılan teknoloji | Uygulamadaki görevi |
+| --- | --- | --- |
+| Sunucu | Java 21, Spring Boot 3.5.6, Gradle 8.14.3 | Uygulamayı derler ve çalıştırır. |
+| Arayüz | Spring MVC, Thymeleaf, Bootstrap, JavaScript, Chart.js | Formları, takvimi ve rapor grafiklerini gösterir. |
+| Veri | Spring Data JPA, Hibernate, SQL Server, H2 | Randevu, hizmet, müşteri ve ödeme kayıtlarını saklar. |
+| Erişim | Spring Security, Bean Validation | Panel yetkilerini ve form verilerini denetler. |
+
+Java sınıfları [com.example.demo](src/main/java/com/example/demo) paketindedir. [SalonApplication](src/main/java/com/example/demo/SalonApplication.java) uygulamayı başlatır ve `RestTemplate` nesnesini tanımlar. Veritabanı profilleri [application.properties](src/main/resources/application.properties) dosyasında yer alır. Varsayılan portu değiştirmek için `PORT` ortam değişkenini kullanın.
+
+Müşteri [randevu formunu](src/main/resources/templates/customer-booking.html) gönderdiğinde [CustomerController](src/main/java/com/example/demo/CustomerController.java) formu alır ve doğrular. [SalonService](src/main/java/com/example/demo/SalonService.java) seçilen saatin müsaitliğini kontrol eder, fiyatı ve süreyi hesaplar. [Appointment](src/main/java/com/example/demo/Appointment.java) randevuyu temsil eder ve [AppointmentRepository](src/main/java/com/example/demo/AppointmentRepository.java) üzerinden kaydedilir.
+
+Sayfa şablonları [templates](src/main/resources/templates), CSS, JavaScript ve görseller [static](src/main/resources/static), Java testleri ise [src/test](src/test/java/com/example/demo) altında bulunur.
+
+### Yönetici randevu ekranı
+
+Yönetici panelinde **Randevular → Liste görünümü** yolunu izleyin. [Liste](http://127.0.0.1:8080/admin/randevular) sayfasında müşteri, uzman, hizmet, saat, ücret ve durum görünür. Yeni randevu oluşturabilir, kayıtları düzenleyebilir veya silebilirsiniz. Ödeme ve değerlendirme geçmişi bulunan randevular korunur.
+
+[AppointmentController](src/main/java/com/example/demo/AppointmentController.java) liste ve formları, [AppointmentRestController](src/main/java/com/example/demo/AppointmentRestController.java) JSON isteklerini karşılar. İkisi de [AppointmentService](src/main/java/com/example/demo/AppointmentService.java) üzerinden aynı salon kurallarını uygular.
+
+<details>
+<summary>Randevu API’si ve örnek sorgular</summary>
+
+Yönetici oturumu gerekir. `/api/admin/appointments` üzerinde GET listeyi getirir, POST randevu ekler. `/{id}` ile GET, PUT ve DELETE kullanılabilir. Müşteri ve tarih sorguları için aynı adrese `/find/customer/M001` veya `/find/date-after/2026-12-01` ekleyin. Tarih sorgusu belirtilen günden sonraki kayıtları getirir.
+
+POST ve PUT gövdesinde `revision`, `customerId`, `employeeId`, `serviceId`, `date` (yyyy-MM-dd), `time` (HH:mm), `status` ve isteğe bağlı `note` alanları bulunur. Güncel `revision` değerini GET `/api/state` yanıtından alın. DELETE isteğinde bu değeri sorgu parametresi olarak verin. Yazma isteklerinde sayfanın CSRF belirtecini `X-CSRF-TOKEN` başlığına ekleyin.
+
+`/api/admin/template/appointments` aynı listeleme ve ekleme işlemlerini yerel REST servisine `RestTemplate` ile iletir. GET veri oluşturmaz.
+
 Lumière, Java 21 ve Spring Boot 3.5.6 ile geliştirilmiştir. Sayfaları Thymeleaf oluşturur, oturum ve rol denetimini Spring Security yürütür, kayıtları Spring Data JPA yönetir.
 
-Müşteri [randevu formunu](src/main/resources/templates/customer-booking.html) gönderdiğinde [CustomerController](src/main/java/com/lumiere/salon/CustomerController.java) formu alır ve doğrular. [SalonService](src/main/java/com/lumiere/salon/SalonService.java) seçilen saatin müsaitliğini kontrol eder, fiyatı ve süreyi hesaplar. [Appointment](src/main/java/com/lumiere/salon/Appointment.java) randevuyu temsil eder ve [AppointmentRepository](src/main/java/com/lumiere/salon/AppointmentRepository.java) üzerinden kaydedilir.
-
-Sayfa şablonları [templates](src/main/resources/templates), CSS, JavaScript ve görseller [static](src/main/resources/static), Java testleri ise [src/test](src/test/java/com/lumiere/salon) altında bulunur.
+</details>
 
 ## Test ve derleme
 
@@ -106,3 +160,7 @@ $env:SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE='true'
 Şifre sıfırlama bağlantılarında kullanılan adresi `SALON_PUBLIC_URL` ile belirleyebilirsiniz.
 
 </details>
+
+## Katkıda bulunanlar
+
+[Esra (@esra03-1)](https://github.com/esra03-1) · Proje geliştirme, arayüz tasarımı ve dokümantasyon.

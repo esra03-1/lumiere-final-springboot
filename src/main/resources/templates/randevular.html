@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randevular | Lumière</title>
+  <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+</head>
+<body>
+<main class="container py-5">
+  <a class="text-success" th:href="@{/admin/appointments}">← Yönetici paneli</a>
+  <h1 class="my-4">Randevular</h1>
+  <p class="alert alert-danger" th:if="${error}" th:text="${error}"></p>
+  <a class="btn btn-primary mb-3" th:href="@{/admin/randevular/addnew}">Yeni randevu</a>
+  <div class="panel table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Tarih</th><th>Saat</th><th>Müşteri</th><th>Hizmet</th><th>Uzman</th><th>Ücret</th><th>Durum</th><th>İşlemler</th></tr></thead>
+      <tbody>
+        <tr th:if="${appointments.empty}"><td colspan="8">Henüz randevu yok.</td></tr>
+        <tr th:each="a : ${appointments}">
+          <td th:text="${#temporals.format(T(java.time.LocalDate).parse(a.date), 'dd.MM.yyyy')}"></td>
+          <td th:text="${a.time}"></td>
+          <td th:text="${customers[a.customerId]}"></td>
+          <td th:text="${services[a.serviceId]}"></td>
+          <td th:text="${employees[a.employeeId]}"></td>
+          <td th:text="${#numbers.formatDecimal(a.price,1,2)} + ' ₺'"></td>
+          <td th:text="${a.status}"></td>
+          <td class="text-nowrap">
+            <a class="btn btn-light btn-sm" th:href="@{/admin/randevular/edit/{id}(id=${a.id})}">Düzenle</a>
+            <form class="d-inline" method="post" th:action="@{/admin/randevular/delete/{id}(id=${a.id})}"
+                  onsubmit="return confirm('Bu randevu silinsin mi?')">
+              <input type="hidden" name="revision" th:value="${revision}">
+              <button class="btn btn-outline-danger btn-sm">Sil</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <footer th:replace="~{footer :: footer}"></footer>
+</main>
+</body>
+</html>

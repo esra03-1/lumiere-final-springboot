@@ -14,7 +14,10 @@ java {
 
 repositories { mavenCentral() }
 
-configurations { sqlServerAuth }
+configurations {
+    sqlServerAuth
+    mockitoAgent
+}
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
@@ -28,11 +31,16 @@ dependencies {
     sqlServerAuth 'com.microsoft.sqlserver:mssql-jdbc_auth:12.10.1.x64@dll'
     runtimeOnly 'com.h2database:h2'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    mockitoAgent('org.mockito:mockito-core') { transitive = false }
     testImplementation 'org.springframework.security:spring-security-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-tasks.named('test') { useJUnitPlatform() }
+tasks.named('test') {
+    useJUnitPlatform()
+    // JDK 21 üzerinde test sırasında çalışan JVM'ye sonradan bağlanmayı önler.
+    jvmArgs "-javaagent:${configurations.mockitoAgent.singleFile}"
+}
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 tasks.withType(Test).configureEach { systemProperty 'file.encoding', 'UTF-8' }
 

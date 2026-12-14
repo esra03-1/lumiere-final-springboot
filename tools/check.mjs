@@ -137,7 +137,7 @@ verify('Raporlar demo kayıtlardan tutarlı hesaplanır', () => {
 async function files(path) { const result = []; for (const entry of await readdir(path, { withFileTypes: true })) result.push(...(entry.isDirectory() ? await files(resolve(path, entry.name)) : [resolve(path, entry.name)])); return result; }
 const templateRoot = resolve('src/main/resources/templates');
 const all = await files(root), htmlFiles = (await files(templateRoot)).filter(file =>
-  dirname(file) === templateRoot && file.endsWith('.html') && file !== resolve(templateRoot, 'initial.html'));
+  dirname(file) === templateRoot && file.endsWith('.html') && !['initial', 'footer', 'randevular', 'randevu-ekle', 'randevu-guncelle'].some(name => file === resolve(templateRoot, name + '.html')));
 for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8'); assert(html.includes('lang="tr"')); assert(html.includes('id="app"'));
   assert(html.includes('window.SalonBootstrap'));

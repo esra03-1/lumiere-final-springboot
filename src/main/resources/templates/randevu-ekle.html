@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yeni randevu | Lumière</title>
+  <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+</head>
+<body>
+<main class="container py-5">
+  <a class="text-success" th:href="@{/admin/appointments}">← Yönetici paneli</a>
+  <h1 class="my-4">Yeni randevu</h1>
+  <form th:fragment="form" method="post" th:object="${appointment}"
+        th:action="${id == null} ? @{/admin/randevular/save} : @{/admin/randevular/update/{id}(id=${id})}"
+        class="panel p-4 row g-3">
+    <input type="hidden" th:field="*{revision}">
+    <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}">
+      <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+      <p th:unless="${#fields.hasGlobalErrors()}">Lütfen formdaki zorunlu alanları kontrol edin.</p>
+    </div>
+    <label class="col-md-4">Müşteri
+      <select class="form-select" th:field="*{customerId}" required>
+        <option value="">Seçiniz</option>
+        <option th:each="item : ${customers}" th:value="${item.key}" th:text="${item.value}"></option>
+      </select>
+    </label>
+    <label class="col-md-4">Hizmet
+      <select class="form-select" th:field="*{serviceId}" required>
+        <option value="">Seçiniz</option>
+        <option th:each="item : ${services}" th:value="${item.key}" th:text="${item.value}"></option>
+      </select>
+    </label>
+    <label class="col-md-4">Uzman
+      <select class="form-select" th:field="*{employeeId}" required>
+        <option value="">Seçiniz</option>
+        <option th:each="item : ${employees}" th:value="${item.key}" th:text="${item.value}"></option>
+      </select>
+    </label>
+    <label class="col-md-4">Tarih<input class="form-control" type="date" th:field="*{date}" required></label>
+    <label class="col-md-4">Saat<input class="form-control" type="time" th:field="*{time}" required></label>
+    <label class="col-md-4">Durum
+      <select class="form-select" th:field="*{status}" required>
+        <option th:each="state : ${statuses}" th:value="${state}" th:text="${state}"></option>
+      </select>
+    </label>
+    <label>Randevu notu<textarea class="form-control" maxlength="2000" th:field="*{note}"></textarea></label>
+    <div><button class="btn btn-primary">Kaydet</button>
+      <a class="btn btn-light" th:href="@{/admin/randevular}">Listeye dön</a>
+    </div>
+  </form>
+  <footer th:replace="~{footer :: footer}"></footer>
+</main>
+</body>
+</html>

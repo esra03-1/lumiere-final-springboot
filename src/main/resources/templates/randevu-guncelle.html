@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randevuyu güncelle | Lumière</title>
+  <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+</head>
+<body>
+<main class="container py-5">
+  <a class="text-success" th:href="@{/admin/appointments}">← Yönetici paneli</a>
+  <h1 class="my-4">Randevuyu güncelle</h1>
+  <form th:replace="~{randevu-ekle :: form}"></form>
+  <footer th:replace="~{footer :: footer}"></footer>
+</main>
+</body>
+</html>
